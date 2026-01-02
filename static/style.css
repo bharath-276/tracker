@@ -1,0 +1,116 @@
+/* ---------------- BODY ---------------- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: #2c3e50;
+}
+
+/* ---------------- HEADINGS ---------------- */
+h1 {
+    margin-top: 30px;
+    color: #2c3e50;
+}
+
+/* ---------------- FORMS ---------------- */
+form {
+    margin: 20px auto;
+}
+
+input, select, button {
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* Buttons */
+button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #45a049;
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    color: #3498db;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ---------------- TASK LIST ---------------- */
+ul {
+    padding: 0;
+    margin: 20px auto;
+}
+
+li {
+    list-style: none;
+    background: white;
+    margin: 10px auto;
+    padding: 10px 15px;
+    width: 60%;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: left;
+    font-size: 16px;
+}
+
+li s {
+    color: gray;
+}
+
+/* Completed & Pending color handled inline via HTML */
+
+/* ---------------- PROGRESS BAR ---------------- */
+.progress-container {
+    width: 300px;
+    background: #ddd;
+    margin: 10px auto;
+    height: 25px;
+    border-radius: 5px;
+}
+
+.progress-bar {
+    height: 25px;
+    line-height: 25px;
+    border-radius: 5px;
+    text-align: center;
+    color: white;
+    background: green;
+}
+
+/* ---------------- LOGOUT BUTTON ---------------- */
+form[action="/logout"] {
+    text-align: right;
+    margin-right: 10%;
+}
+
+/* ---------------- MOBILE RESPONSIVE ---------------- */
+@media (max-width: 600px) {
+    li {
+        width: 90%;
+        font-size: 14px;
+    }
+
+    input, select, button {
+        width: 90%;
+        font-size: 14px;
+    }
+
+    .progress-container {
+        width: 90%;
+    }
+}

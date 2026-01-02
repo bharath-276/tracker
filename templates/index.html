@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TaskMate</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>TaskMate 📅</h1>
+
+<!-- Logout Button -->
+<form action="/logout" method="get" style="text-align:right; margin:10px;">
+    <button type="submit">Logout</button>
+</form>
+
+<!-- Date Picker -->
+<form method="post">
+    <input type="date" name="date" value="{{ selected_date }}" required>
+    <button type="submit">Select Date</button>
+</form>
+
+{% if selected_date %}
+
+<h3>Tasks for {{ selected_date }}</h3>
+
+<!-- Add Task Form -->
+<form action="/add" method="post">
+    <input type="hidden" name="date" value="{{ selected_date }}">
+    
+    <input type="text" name="task" placeholder="Enter task" required>
+
+    <select name="category" required>
+        <option value="Study">Study</option>
+        <option value="GATE">GATE</option>
+        <option value="Fitness">Fitness</option>
+        <option value="Personal">Personal</option>
+    </select>
+
+    <button type="submit">Add Task</button>
+</form>
+
+<!-- Progress Bar -->
+{% if tasks %}
+<p>Progress: {{ progress }}%</p>
+
+<div style="width:300px; background:#ddd; margin:10px auto; height:25px; border-radius:5px;">
+    <div style="width: {{ progress }}%; background: green; color: white; height: 25px; line-height: 25px; border-radius: 5px; text-align: center;">
+        {{ progress }}%
+    </div>
+</div>
+{% endif %}
+
+<!-- Task List -->
+<ul>
+{% for task in tasks %}
+    <li style="color: {% if task[3] == 1 %}green{% else %}red{% endif %};">
+        {% if task[3] == 1 %}
+            <s>{{ task[1] }}</s>
+        {% else %}
+            {{ task[1] }}
+        {% endif %}
+        <br>
+        <small>[{{ task[4] }}]</small>
+        <br>
+        {% if task[3] == 0 %}
+            <a href="/complete/{{ task[0] }}?date={{ selected_date }}">✔</a>
+        {% endif %}
+        <a href="/delete/{{ task[0] }}?date={{ selected_date }}">🗑️</a>
+    </li>
+{% endfor %}
+</ul>
+
+{% endif %}
+
+</body>
+</html>
